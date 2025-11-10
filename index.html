@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Октябрь 2025 — Итоги розницы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0c0f; --panel:#12141a; --muted:#8b92a1; --text:#e9ecf1; --accent:#7bd8ff; --ok:#3ddc97; --warn:#ffd166; --bad:#ef476f; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:#0b0c0f;min-height:100vh;overflow-y:auto}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#111,#333);position:relative;overflow:hidden}
+    .logo::after{content:"";position:absolute;inset:0;background:conic-gradient(from 210deg, var(--accent), transparent 20%, var(--accent) 40%, transparent 60%, var(--accent) 80%, transparent);mix-blend-mode:screen;opacity:.45;}
+    h1{font-size:26px;line-height:1.2;margin:0}
+    .pill{font-size:12px;padding:6px 10px;border:1px solid #2a2f3a;border-radius:999px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;grid-auto-rows:minmax(min-content,max-content);grid-auto-flow:row}
+    section.card{grid-column:span 12;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:26px 24px 24px;backdrop-filter:none;position:relative;margin:22px 0 26px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+    .two{grid-column:span 12}
+    
+    h2{font-size:20px;margin:0 0 10px 0} .goal-card h2{font-size:24px} .goal-card h3{font-size:16px;margin:8px 0} .goal-card li{font-size:15px;line-height:1.6} .goal-card .note{color:#d0d6e1} .goal-card{background:#161a22 !important;border-color:rgba(255,255,255,.18) !important} .divisions-card{margin-top:42px !important; z-index:2; background:#151923 !important; border-color:rgba(255,255,255,.18) !important; box-shadow:0 8px 18px rgba(0,0,0,.22) !important; backdrop-filter:none !important; overflow:hidden}
+    .muted{color:var(--muted)}
+    .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px} @media (max-width:900px){.kpi{grid-template-columns:repeat(2,1fr)}}
+    .k{padding:12px;border-radius:12px;background:#0e1117;border:1px solid rgba(255,255,255,.06)}
+    .k b{display:block;font-size:18px;margin-bottom:6px}
+    .tag{font-size:11px;color:#b8c0cc;border:1px solid rgba(255,255,255,.08);padding:4px 8px;border-radius:999px}
+    .row{display:flex;flex-wrap:wrap;gap:8px}
+    .list{margin:8px 0 0 0;padding:0 0 0 18px}
+    .trend-up{color:var(--ok)} .trend-flat{color:var(--warn)} .trend-down{color:var(--bad)}
+    .split{display:grid;grid-template-columns:1fr;gap:16px} @media (min-width:700px){.split{grid-template-columns:1fr 1fr}}
+    .tbl{width:100%;border-collapse:collapse;border-spacing:0;margin-top:10px;font-size:15px}
+    .tbl th{font-weight:600;color:#b8c0cc;text-align:left;padding:6px 10px}
+    .tbl td{background:#11151d;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:14px 12px}
+    .tbl tr{border-radius:10px}
+    .tbl tr td:first-child{border-left:1px solid rgba(255,255,255,.06);border-radius:0}
+    .tbl tr td:last-child{border-right:1px solid rgba(255,255,255,.06);border-radius:0}
+    footer{margin-top:24px;color:#9aa3b2;font-size:12px}
+    .note{font-size:13px;color:#b8c0cc;margin-top:6px}
+    .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);margin:10px 0}
+  .feelings-card{background:#161a22 !important;border-color:rgba(255,255,255,.18) !important}
+  .toolbar{position:fixed;top:10px;right:10px;z-index:9999;display:flex;gap:8px}
+  .btn{background:#1b2330;border:1px solid rgba(255,255,255,.16);color:#e9ecf1;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer}
+  .btn:hover{background:#223045}
+  .fs body,.fs html{height:100%}
+  body.fs .wrap{max-width:100vw;width:100vw;padding:18px 24px 40px} body.fs{overflow:hidden} body.fs header{margin-top:8px} body.fs .k b{font-size:22px} body.fs h1{font-size:32px} body.fs h2{font-size:24px}
+  body.fs h1{font-size:30px}
+  body.fs h2{font-size:22px}
+  body.fs .k b{font-size:20px}
+  @media print{header,.toolbar{display:none} section.card{break-inside:avoid-page;page-break-inside:avoid}}
+  .note.big{font-size:16px;line-height:1.7;color:#e1e6ef}
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="openStandalone()">Открыть отдельно</button>
+    <button class="btn" onclick="toggleFS()">На весь экран (F)</button>
+    <button class="btn" onclick="window.print()">Печать/PDF</button>
+  </div>
+  <div class="wrap">
+    
+    <header>
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>Октябрь 2025 — Итоги розницы</h1>
+          <div class="muted">Подготовил: <span id="owner">Артём Перекрёстов</span> • Дата: <span id="date">07.11.2025</span></div>
+        </div>
+      </div>
+      <div class="pill">Интеграционная встреча</div>
+    </header>
+
+    <!-- СЛАЙД 1. РЕЗЮМЕ -->
+    <section class="card">
+      <h2>Резюме месяца</h2>
+      <div class="kpi">
+        <div class="k"><b id="rev_total">162 657 225 ₽</b><span class="muted">к плану: <span id="rev_plan">96.0%</span> • план: 170 000 000 ₽</span><div class="note">LFL <span id="rev_lfl">16.5%</span></div></div>
+        <div class="k"><b id="traffic">37 875</b><span class="muted">трафик • к плану: <span id="traffic_plan">85%</span> • план: 44 534</span><div class="note">LFL <span id="traffic_lfl">−2%</span></div></div>
+        <div class="k"><b id="conv">18.11%</b><span class="muted">конверсия • факт • к плану: <span id="conv_plan">102%</span> • план: 17.71%</span><div class="note">LFL <span id="conv_lfl">+1.26 п.п.</span></div></div>
+        <div class="k"><b id="at">23 708 ₽</b><span class="muted">средний чек • к плану: <span id="at_plan">110%</span> • план: 21 549 ₽</span><div class="note">LFL <span id="at_lfl">+7.7%</span></div></div>
+      <div class="k"><b id="sb">37 692 820 ₽</b><span class="muted">СБ (собственные бренды) • факт • к плану: <span id="sb_plan">110%</span> • план: 34 149 605 ₽</span><div class="note">LFL <span id="sb_lfl">+35.1%</span></div></div>
+      
+      </div>
+      
+    </section>
+
+    <!-- СЛАЙД 2. КЛИЕНТ И ПОКУПКИ -->
+    <section class="card two">
+      <h2>Клиент и покупки</h2>
+      <div class="split">
+        <div>
+          <ul class="list">
+            <li>Конверсия: <b>18.11%</b> <span class="tag">к плану: <span id="conv_plan2">102%</span></span> <span class="tag">LFL: <span id="conv_lfl2">+1.26 п.п.</span></span> <span class="tag">план: 17.71%</span></li>
+            <li>Средний чек: <b>23 708 ₽</b> <span class="tag">к плану: <span id="at_plan2">110%</span></span> <span class="tag">LFL: <span id="at_lfl2">+7.7%</span></span> <span class="tag">план: 21 549 ₽</span></li>
+            <li>UPT (товаров в чеке): <b>1.51</b> <span class="tag">к плану: 93.4%</span> <span class="tag">LFL: +5.9%</span> <span class="tag">план: 1.61</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="note">Коротко: рост среднего чека и стабильный UPT поддержали LFL при мягком трафике.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <!-- СЛАЙД 3. ПОДРАЗДЕЛЕНИЯ — ВЫПОЛНЕНИЕ ПЛАНА -->
+      <section class="card two divisions-card">
+        <h2>Подразделения — выполнение плана</h2>
+        <table class="tbl" style="border-radius:10px;overflow:hidden">
+          <thead style="background:#0f131a;position:sticky;top:0;z-index:3"><tr><th>Подразделение</th><th>Выручка</th><th>План</th><th>К плану</th><th>LFL</th></tr></thead>
+        <tbody style="background:#121720">
+            <tr><td>Арбат</td><td>111 140 611 ₽</td><td>110 000 000 ₽</td><td class="trend-up">101%</td><td class="trend-up">+30%</td></tr>
+            <tr><td>Литейный</td><td>36 545 574 ₽</td><td>40 000 000 ₽</td><td class="trend-down">91%</td><td class="trend-down">−5%</td></tr>
+            <tr><td>Хлебозавод</td><td>14 971 040 ₽</td><td>20 000 000 ₽</td><td class="trend-down">75%</td><td class="trend-down">−8%</td></tr>
+        </tbody>
+        </table>
+
+        <div class="sep"></div>
+        <h3 style="margin-top:8px">Ключевые метрики по подразделениям</h3>
+        <table class="tbl" style="border-radius:10px;overflow:hidden">
+          <thead style="background:#0f131a;position:sticky;top:0;z-index:3">
+            <tr>
+              <th>Подразделение</th>
+              <th>Трафик</th>
+              <th>Конверсия</th>
+              <th>Средний чек</th>
+              <th>СБ</th>
+            </tr>
+          </thead>
+          <tbody style="background:#121720">
+            <tr>
+              <td>Арбат</td>
+              <td>
+                факт: <b>20 378</b> • к плану: <span class="trend-down">79%</span> • LFL: <span class="trend-down">−9%</span>
+              </td>
+              <td>
+                факт: <b>20.05%</b> • к плану: <span class="trend-up">106%</span> • LFL: <span class="trend-up">+2.66 п.п.</span>
+              </td>
+              <td>
+                факт: <b>27 200 ₽</b> • к плану: <span class="trend-up">121%</span> • LFL: <span class="trend-up">+23.5%</span>
+              </td>
+              <td>
+                факт: <b>25 497 328 ₽</b> • к плану: <span class="trend-up">110%</span> • LFL: <span class="trend-up">+60.3%</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Литейный</td>
+              <td>
+                факт: <b>10 437</b> • к плану: <span class="trend-flat">94%</span> • LFL: <span class="trend-up">+7%</span>
+              </td>
+              <td>
+                факт: <b>18.30%</b> • к плану: <span class="">102%</span> • LFL: <span class="trend-up">+1.36 п.п.</span>
+              </td>
+              <td>
+                факт: <b>19 134 ₽</b> • к плану: <span class="trend-down">96%</span> • LFL: <span class="trend-down">−18.3%</span>
+              </td>
+              <td>
+                факт: <b>8 967 275 ₽</b> • к плану: <span class="trend-up">108%</span> • LFL: <span class="trend-up">+27.2%</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Хлебозавод</td>
+              <td>
+                факт: <b>7 060</b> • к плану: <span class="trend-down">92%</span> • LFL: <span class="trend-up">+5%</span>
+              </td>
+              <td>
+                факт: <b>12.25%</b> • к плану: <span class="trend-down">94%</span> • LFL: <span class="trend-down">−0.39 п.п.</span>
+              </td>
+              <td>
+                факт: <b>17 308 ₽</b> • к плану: <span class="trend-down">87%</span> • LFL: <span class="trend-down">−9.6%</span>
+              </td>
+              <td>
+                факт: <b>3 228 218 ₽</b> • к плану: <span class="trend-up">116%</span> • LFL: <span class="trend-up">+39.2%</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="card two goal-card">
+        <h2>Главная цель</h2>
+        <div class="note">Устойчивый рост продаж за счёт сильной команды, клиентоориентированного сервиса и управляемых процессов.</div>
+        <div class="split" style="grid-template-columns:repeat(3,1fr);gap:16px">
+          <div>
+            <h3>Команда</h3>
+            <ul class="list">
+              <li>Обучение на «5‑минутках» — регулярные микро-модули в сменах</li>
+              <li>Обучение по этапам продаж — от приветствия до допродажи</li>
+              <li>Менеджмент для управляющих и тимлидов — планирование, ритм, контроль</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Клиент и опыт</h3>
+            <ul class="list">
+              <li>Сократить время выдачи товара до 10 минут</li>
+              <li>Добавить сезонных продавцов на пиковые часы продаж</li>
+              <li>Пересмотреть процессы в магазине, чтобы освободить время для клиента</li>
+              <li>Завести новые виды услуг в ассортимент</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ассортимент</h3>
+            <ul class="list">
+              <li>Полное представление категорий TWS и Portable на полке</li>
+              <li>Минимизировать отсутствие переходящего остатка по топ-позициям</li>
+              <li>Автопополнение торгового зала по правилам наличия</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- СЛАЙД (ПОСЛЕДНИЙ). ОЩУЩЕНИЯ -->
+      <section class="card two feelings-card">
+        <h2>Ощущения за первый месяц</h2>
+        <div class="split">
+          <div>
+            <h3>Что радует</h3>
+            <ul class="list">
+              <li>Профессиональная команда</li>
+              <li>Супер концепт</li>
+              <li>Понимание реальных перспектив и возможностей</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Что мешает</h3>
+            <ul class="list">
+              <li>Слабое внимание маркетинга к оффлайн-бизнесу</li>
+              <li>Отсутствие долгосрочного планирования</li>
+              <li>Нужно больше синергии в принятии решений</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="sep"></div>
+        <div class="note big">
+          <p>Я здесь, чтобы расти выручку без хаоса. Вижу, где это сделать быстрее всего.</p>
+          <p>Команда сильная. Моё дело — снять барьеры, дать ритм и закрыть операционные дырки.</p>
+          <p>План простой: апсейл и чек держим, конверсию усиливаем, трафик возвращаем.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+<script>
+  // Чистый презентационный режим без нативного Fullscreen (в превью он блокируется политикой разрешений)
+  function toggleFS(){
+    document.body.classList.toggle('fs');
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='f' || e.key==='F'){ e.preventDefault(); toggleFS(); }
+  });
+function openStandalone(){
+    const win = window.open('', '_blank', 'noopener,noreferrer');
+    if(!win){ alert('Браузер заблокировал всплывающее окно. Разреши открытие окон.'); return; }
+    const style = document.querySelector('head > style')?.innerHTML || '';
+    const googleFonts = document.querySelector('link[href*="fonts.googleapis"]')?.outerHTML || '';
+    const content = document.querySelector('.wrap')?.outerHTML || document.body.innerHTML;
+    const html = `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Презентация — полноэкранный режим</title>${googleFonts}<style>${style}
+    body{background:#0b0c0f;margin:0}
+    .toolbar{display:none}
+    </style></head><body>${content}
+    <script>
+      function goFS(){
+        const el = document.documentElement; const req = el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen; if(req){ req.call(el).catch(()=>{}); }
+      }
+      document.addEventListener('keydown', (e)=>{ if(e.key==='f'||e.key==='F'){ e.preventDefault(); goFS(); } });
+      // авто-вызов попытки фуллскрина по жесту открытия
+      setTimeout(goFS, 200);
+    <\/script>
+    </body></html>`;
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+  // Чистый презентационный режим без нативного Fullscreen (в превью он блокируется политикой разрешений)
+  function toggleFS(){ document.body.classList.toggle('fs'); }
+  document.addEventListener('keydown', (e)=>{ if(e.key==='f' || e.key==='F'){ e.preventDefault(); toggleFS(); } });
+</script>
+</body>
+</html>
